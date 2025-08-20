@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Feedback from {{ username }}</h2>
+
+    {% if feedbacks %}
+        <ul>
+        {% for fb in feedbacks %}
+            <li>{{ fb.message }} ({{ fb.email }})</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No feedback found for this user.</p>
+    {% endif %}
+{% endblock %}
